@@ -1,58 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern scientific calculator with advanced mathematical functions, history tracking, and a premium glassmorphism UI.">
+    <title>Scientific Calculator</title>
     <link rel="stylesheet" href="calculator.css">
-    <title>My Calculator </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div id="calculator">
-        <input type="text" id="display">
-        <div class="button-container">
-            <button class="button" onclick="currentDisplay= ' '
-             document.querySelector('#display').value=currentDisplay; ">c</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '1'
-             document.querySelector('#display').value=currentDisplay; " >1</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '2'
-             document.querySelector('#display').value=currentDisplay; ">2</button>
-            <button class="button"onclick="currentDisplay=currentDisplay+ '+'
-             document.querySelector('#display').value=currentDisplay; ">+</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '3'
-             document.querySelector('#display').value=currentDisplay; ">3</button>
-            <button class="button"onclick="currentDisplay=currentDisplay+ '4'
-             document.querySelector('#display').value=currentDisplay; ">4</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '-'
-             document.querySelector('#display').value=currentDisplay; ">-</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '5'
-             document.querySelector('#display').value=currentDisplay; ">5</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '6'
-             document.querySelector('#display').value=currentDisplay; ">6</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '*'
-             document.querySelector('#display').value=currentDisplay; ">*</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '7'
-             document.querySelector('#display').value=currentDisplay; "> 7</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '8'
-             document.querySelector('#display').value=currentDisplay; ">8</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '/'
-             document.querySelector('#display').value=currentDisplay; ">/</button>
-            <button class="button" onclick=" 
-            let result =eval(currentDisplay);
-             currentDisplay= result;
-             document.querySelector('#display').value=currentDisplay; ">=</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '9'
-             document.querySelector('#display').value=currentDisplay; ">9</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '0'
-             document.querySelector('#display').value=currentDisplay; ">0</button>
-            <button class="button" onclick="currentDisplay=currentDisplay+ '.'
-             document.querySelector('#display').value=currentDisplay; ">.</button>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 
+    <main class="app-container">
+        <div id="calculator" class="calculator">
+            <!-- Header -->
+            <div class="calc-header">
+                <h1 class="calc-title">Scientific Calculator</h1>
+                <div class="mode-toggle">
+                    <button id="btn-standard" class="mode-btn active" onclick="switchMode('standard')">Standard</button>
+                    <button id="btn-scientific" class="mode-btn" onclick="switchMode('scientific')">Scientific</button>
+                </div>
+            </div>
+
+            <!-- Display -->
+            <div class="display-container">
+                <div id="expression" class="expression"></div>
+                <input type="text" id="display" class="display" value="0" readonly>
+            </div>
+
+            <!-- History Panel -->
+            <div id="history-panel" class="history-panel hidden">
+                <div class="history-header">
+                    <span>History</span>
+                    <button id="btn-clear-history" class="history-clear" onclick="clearHistory()">Clear</button>
+                </div>
+                <div id="history-list" class="history-list"></div>
+            </div>
+
+            <!-- Scientific Buttons (hidden by default) -->
+            <div id="scientific-buttons" class="button-grid scientific-grid hidden">
+                <button class="btn btn-function" id="btn-sin" onclick="sciFunc('sin')">sin</button>
+                <button class="btn btn-function" id="btn-cos" onclick="sciFunc('cos')">cos</button>
+                <button class="btn btn-function" id="btn-tan" onclick="sciFunc('tan')">tan</button>
+                <button class="btn btn-function" id="btn-log" onclick="sciFunc('log')">log</button>
+                <button class="btn btn-function" id="btn-ln" onclick="sciFunc('ln')">ln</button>
+
+                <button class="btn btn-function" id="btn-asin" onclick="sciFunc('asin')">sin⁻¹</button>
+                <button class="btn btn-function" id="btn-acos" onclick="sciFunc('acos')">cos⁻¹</button>
+                <button class="btn btn-function" id="btn-atan" onclick="sciFunc('atan')">tan⁻¹</button>
+                <button class="btn btn-function" id="btn-sqrt" onclick="sciFunc('sqrt')">√</button>
+                <button class="btn btn-function" id="btn-cbrt" onclick="sciFunc('cbrt')">∛</button>
+
+                <button class="btn btn-function" id="btn-pow2" onclick="sciFunc('pow2')">x²</button>
+                <button class="btn btn-function" id="btn-pow3" onclick="sciFunc('pow3')">x³</button>
+                <button class="btn btn-function" id="btn-powxy" onclick="appendToDisplay('^')">xʸ</button>
+                <button class="btn btn-function" id="btn-factorial" onclick="sciFunc('fact')">x!</button>
+                <button class="btn btn-function" id="btn-inv" onclick="sciFunc('inv')">1/x</button>
+
+                <button class="btn btn-function" id="btn-pi" onclick="appendToDisplay('π')">π</button>
+                <button class="btn btn-function" id="btn-e" onclick="appendToDisplay('e')">e</button>
+                <button class="btn btn-function" id="btn-abs" onclick="sciFunc('abs')">|x|</button>
+                <button class="btn btn-function" id="btn-exp" onclick="appendToDisplay('×10^')">EXP</button>
+                <button class="btn btn-function" id="btn-mod" onclick="appendToDisplay('%')">mod</button>
+            </div>
+
+            <!-- Standard Buttons -->
+            <div class="button-grid standard-grid">
+                <button class="btn btn-clear" id="btn-ac" onclick="clearDisplay()">AC</button>
+                <button class="btn btn-operator" id="btn-backspace" onclick="backspace()">⌫</button>
+                <button class="btn btn-operator" id="btn-paren-open" onclick="appendToDisplay('(')">(</button>
+                <button class="btn btn-operator" id="btn-paren-close" onclick="appendToDisplay(')')">)</button>
+
+                <button class="btn btn-number" id="btn-7" onclick="appendToDisplay('7')">7</button>
+                <button class="btn btn-number" id="btn-8" onclick="appendToDisplay('8')">8</button>
+                <button class="btn btn-number" id="btn-9" onclick="appendToDisplay('9')">9</button>
+                <button class="btn btn-operator" id="btn-divide" onclick="appendToDisplay('÷')">÷</button>
+
+                <button class="btn btn-number" id="btn-4" onclick="appendToDisplay('4')">4</button>
+                <button class="btn btn-number" id="btn-5" onclick="appendToDisplay('5')">5</button>
+                <button class="btn btn-number" id="btn-6" onclick="appendToDisplay('6')">6</button>
+                <button class="btn btn-operator" id="btn-multiply" onclick="appendToDisplay('×')">×</button>
+
+                <button class="btn btn-number" id="btn-1" onclick="appendToDisplay('1')">1</button>
+                <button class="btn btn-number" id="btn-2" onclick="appendToDisplay('2')">2</button>
+                <button class="btn btn-number" id="btn-3" onclick="appendToDisplay('3')">3</button>
+                <button class="btn btn-operator" id="btn-minus" onclick="appendToDisplay('-')">−</button>
+
+                <button class="btn btn-number" id="btn-0" onclick="appendToDisplay('0')">0</button>
+                <button class="btn btn-number" id="btn-dot" onclick="appendToDisplay('.')">.</button>
+                <button class="btn btn-history" id="btn-history" onclick="toggleHistory()">⏱</button>
+                <button class="btn btn-operator" id="btn-plus" onclick="appendToDisplay('+')">+</button>
+
+                <button class="btn btn-equals" id="btn-equals" onclick="calculate()">=</button>
+            </div>
         </div>
 
-    </div>
- 
+        <footer class="footer">
+            <p>Press keys to type • Built with ♥</p>
+        </footer>
+    </main>
 
-    <SCript>
-            let currentDisplay =' ';
-            document.querySelector('#display').value=currentDisplay;
-    </SCript>
+    <script src="calculator.js"></script>
 </body>
-</html>  
+</html>
